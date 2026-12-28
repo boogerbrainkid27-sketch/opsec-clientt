@@ -19,8 +19,8 @@ public class ClickGui extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
-        super.extractRenderState(g, mouseX, mouseY, delta);
+    public void extractRenderState(GuiGraphicsExtractor g) {
+        super.extractRenderState(g);
         int x = 20;
         for (String category : CATEGORIES) {
             int y = 30;
@@ -29,8 +29,7 @@ public class ClickGui extends Screen {
             for (Module m : Modules.ALL) {
                 if (!m.category.equals(category)) continue;
                 y += ROW;
-                boolean hover = inside(mouseX, mouseY, x, y);
-                g.fill(x, y, x + WIDTH, y + ROW, m.isEnabled() ? 0xE07040C0 : hover ? 0xE0303040 : 0xE0151520);
+                g.fill(x, y, x + WIDTH, y + ROW, m.isEnabled() ? 0xE07040C0 : 0xE0151520);
                 g.text(font, m.name, x + 5, y + 4, 0xFFFFFFFF, true);
             }
             x += WIDTH + 8;

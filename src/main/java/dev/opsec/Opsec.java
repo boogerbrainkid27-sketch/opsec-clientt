@@ -40,6 +40,6 @@ public class Opsec implements ClientModInitializer {
             }
         });
 
-        HudElementRegistry.addLast(Identifier.fromNamespaceAndPath("opsec", "hud"), (graphics, delta) -> Hud.draw(graphics));
+        HudElementRegistry.addLast(Identifier.fromNamespaceAndPath("opsec", "hud"), graphics -> Hud.draw(graphics));
     }
 }
