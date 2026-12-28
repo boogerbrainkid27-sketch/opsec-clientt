@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "opsec",
+  "version": "${version}",
+  "name": "Opsec Client",
+  "description": "Utility and visual client. Right Shift opens the menu.",
+  "environment": "client",
+  "entrypoints": { "client": ["dev.opsec.Opsec"] },
+  "depends": { "fabricloader": ">=0.20.1", "minecraft": "~26.4", "java": ">=25", "fabric-api": "*" }
+}
